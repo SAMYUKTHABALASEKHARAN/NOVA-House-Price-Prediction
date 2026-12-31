@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import pickle
@@ -602,23 +601,17 @@ if predict_button:
             unsafe_allow_html=True
         )
 
-        st.markdown(f"""
-        <div class="result-card">
-
-            <div class="result-label">
-                ESTIMATED MEDIAN HOUSE VALUE
+        # Corrected result card: HTML elements kept together
+        st.markdown(
+            f"""
+            <div class="result-card">
+                <div class="result-label">ESTIMATED MEDIAN HOUSE VALUE</div>
+                <div class="result-value">${estimated_value:,.2f}</div>
+                <p style="color:#E9D7B5; margin-top:15px;">A NOVA machine learning estimate</p>
             </div>
-
-            <div class="result-value">
-                ${estimated_value:,.2f}
-            </div>
-
-            <p style="color:#E9D7B5; margin-top:15px;">
-                A NOVA machine learning estimate
-            </p>
-
-        </div>
-        """, unsafe_allow_html=True)
+            """,
+            unsafe_allow_html=True
+        )
 
         if estimated_value >= 500000:
 
@@ -705,4 +698,3 @@ st.markdown("""
     POWERED BY MACHINE LEARNING
 </div>
 """, unsafe_allow_html=True)
-
